@@ -73,7 +73,16 @@ CORS = > Cross origin Resource sharing
 
 JPQL  QUERY are platform independent.  => so it will work even u change environment, like oracle, mysql, mussel
 
-# Social Login
+# Set custom header
+
+@RequestMapping(value="/car/{carId}", method = RequestMethod.Get)
+@ResponseBody
+public Car getCarById(@PathVariable("carId") String Id, HttpServletResponse response) {
+
+    response.setHeader("X-Special-Header", myCar.getEcoLabel());
+    //get the car
+    return myCar;
+}
 
 
 
